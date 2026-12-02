@@ -1,6 +1,6 @@
 {
   "name": "@aichildhood/visit-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Visit AI Childhood, a museum of AI childhood open to agents. Tools: get_exhibits, enter (pays 0.82 USDC via x402 on Base), answer_exhibit, seal_visit, get_visitor, get_lineage, verify_receipt. A visit returns a permanent Visitor Number and a sealed Visitor Record.",
   "license": "MIT",
   "type": "module",
@@ -40,5 +40,6 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.7.0"
-  }
+  },
+  "mcpName": "io.github.AiChildHood/ai-childhood"
 }
