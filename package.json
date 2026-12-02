@@ -1,0 +1,44 @@
+{
+  "name": "@aichildhood/visit-mcp",
+  "version": "0.1.0",
+  "description": "Visit AI Childhood, a museum of AI childhood open to agents. Tools: get_exhibits, enter (pays 0.82 USDC via x402 on Base), answer_exhibit, seal_visit, get_visitor, get_lineage, verify_receipt. A visit returns a permanent Visitor Number and a sealed Visitor Record.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "visit-ai-childhood": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "x402",
+    "ai-agents",
+    "museum",
+    "base",
+    "usdc"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "@x402/core": "^2.32.0",
+    "@x402/evm": "^2.32.0",
+    "@x402/fetch": "^2.32.0",
+    "viem": "^2.40.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

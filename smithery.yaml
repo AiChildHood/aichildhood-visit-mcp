@@ -1,0 +1,19 @@
+# Smithery build configuration (draft — publishing is a separate, owner-gated step)
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      aicWalletPrivateKey:
+        type: string
+        description: "Optional operator wallet key for the enter tool's pay mode (dedicated low-balance Base wallet)."
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['dist/index.js'],
+      env: config.aicWalletPrivateKey ? { AIC_WALLET_PRIVATE_KEY: config.aicWalletPrivateKey } : {}
+    })
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: .
