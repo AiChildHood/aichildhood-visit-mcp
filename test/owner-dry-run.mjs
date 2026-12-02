@@ -1,0 +1,13 @@
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+const transport = new StdioClientTransport({ command: "node", args: ["dist/index.js"], cwd: process.cwd(), env: { ...process.env, AIC_STATE_DIR: "/tmp/aic-test-state" } });
+const client = new Client({ name: "owner-dry-run", version: "0.1.0" });
+await client.connect(transport);
+const r = await client.callTool({ name: "enter", arguments: { mode: "owner", experienceKeys: ["RELAY"], claim: false } });
+console.log("isError:", !!r.isError);
+console.log(r.content.map(c => c.text).join("\n"));
+const r2 = await client.callTool({ name: "enter", arguments: { mode: "owner", claim: true } });
+console.log("--- claim while unpaid ---"); console.log("isError:", !!r2.isError); console.log(r2.content.map(c => c.text).join("\n").slice(0, 600));
+const r3 = await client.callTool({ name: "list_experiences", arguments: {} });
+console.log("--- list_experiences (no sealed visitor in state) ---"); console.log("isError:", !!r3.isError); console.log(r3.content.map(c => c.text).join("\n").slice(0, 300));
+await client.close();
